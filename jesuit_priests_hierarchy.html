@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耶穌會（Society of Jesus）神父跨世紀組織位置樹狀圖｜CHCD v3.0.1</title>
+<style>
+  :root {
+    --bg: #f8f5ef;
+    --paper: #ffffff;
+    --ink: #1e2430;
+    --muted: #5b6472;
+    --border: #e3dcd0;
+    --accent: #7f1d1d;
+    --accent-soft: #fdf2f2;
+    --gold: #8c5a18;
+    --gold-bg: #fef7e6;
+    --teal: #1d4e68;
+    --teal-bg: #edf5f9;
+    --sage: #2b5944;
+    --sage-bg: #edf7f2;
+    --slate: #475569;
+    --slate-bg: #f1f5f9;
+    --shadow: 0 8px 24px rgba(30, 36, 48, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+  .masthead {
+    background: linear-gradient(135deg, #1b2432 0%, #2b1d24 100%);
+    color: #f8f5ef;
+    padding: 2.6rem 1.5rem 2.2rem;
+    border-bottom: 4px solid #b47b2b;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e6c28b;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .subtitle {
+    margin: 0 0 1.1rem;
+    color: #d6d0c5;
+    max-width: 860px;
+    font-size: 0.98rem;
+  }
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(230, 194, 139, 0.45);
+    color: #fef3dc;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .source-pill a { color: #fde68a; text-decoration: underline; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 245, 239, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1.5rem;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .filter-btn {
+    appearance: none;
+    border: 1px solid #d5ccbc;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  main { padding: 1.8rem 1.5rem 3.5rem; }
+
+  .legend-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 1.6rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.6rem;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+  .legend-title { font-weight: 700; color: var(--ink); }
+  .legend-item { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); }
+  .swatch {
+    width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1.5px solid transparent;
+  }
+  .sw-root { background: var(--gold-bg); border-color: var(--gold); }
+  .sw-mid { background: var(--teal-bg); border-color: var(--teal); }
+  .sw-leaf { background: var(--sage-bg); border-color: var(--sage); }
+  .sw-person { background: var(--accent-soft); border-color: var(--accent); }
+  .sw-ext { background: var(--slate-bg); border-color: var(--slate); border-style: dashed; }
+  .line-solid { width: 22px; height: 2px; background: #64748b; display: inline-block; }
+  .line-dash { width: 22px; height: 0; border-top: 2px dashed #94a3b8; display: inline-block; }
+
+  .case-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .case-card.template-card {
+    border: 2px solid #b47b2b;
+  }
+  .case-header {
+    padding: 1.35rem 1.6rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fcfaf6 0%, #ffffff 100%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #efe9dd;
+    color: #5c4318;
+  }
+  .badge.primary { background: var(--accent); color: #fff; }
+  .badge.id-badge { background: #e8eef5; color: #1e3a5f; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .case-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .case-title span.en {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-left: 0.4rem;
+  }
+  .case-meta {
+    margin-top: 0.45rem;
+    font-size: 0.87rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+  }
+  .case-summary {
+    margin: 0.65rem 0 0;
+    font-size: 0.92rem;
+    color: #334155;
+    max-width: 820px;
+  }
+  .case-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .btn-sm {
+    border: 1px solid #d5ccbc;
+    background: #fff;
+    color: var(--ink);
+    padding: 0.38rem 0.78rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm:hover { background: #f8f5ef; border-color: var(--gold); color: var(--gold); }
+
+  .tree-wrap {
+    padding: 1.2rem 1rem 1rem;
+    overflow-x: auto;
+    background: radial-gradient(circle at 20px 20px, #efeae0 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: #fdfcf9;
+  }
+  .tree-wrap svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .svg-node { cursor: pointer; transition: filter 0.15s ease; }
+  .svg-node:hover { filter: drop-shadow(0 4px 10px rgba(30, 36, 48, 0.16)); }
+
+  .detail-bar {
+    padding: 0.85rem 1.6rem;
+    background: #faf7f2;
+    border-top: 1px solid var(--border);
+    font-size: 0.86rem;
+    color: #334155;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.2rem;
+  }
+  .detail-bar strong { color: var(--ink); }
+  .detail-hint { color: var(--muted); font-size: 0.82rem; }
+
+  .compare-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow);
+    margin-top: 2.2rem;
+  }
+  .compare-section h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: #f7f3eb; font-weight: 700; color: #3d3528; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 2.8rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    border-top: 1px solid var(--border);
+    background: #f2ede3;
+  }
+  footer strong { color: var(--ink); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.84em;
+    background: #f1ece2;
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    color: #3d3528;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="container">
+    <div class="eyebrow">China Historical Christian Database · Jesuit Organizational Hierarchy</div>
+    <h1>耶穌會（Society of Jesus）神父跨世紀組織位置樹狀圖</h1>
+    <p class="subtitle">
+      以 20 世紀耶穌會神父<strong>郝繼隆（Albert O’Hara, P_025817）</strong>為範本，從 CHCD 資料集中橫跨 16 至 20 世紀（每 100 年一位代表個案，外加 20 世紀同組織對照）挑選共 6 位耶穌會神父，逐一繪製其在耶穌會組織體系中的隸屬層級與位置。
+    </p>
+    <div class="source-pill">
+      <span>資料來源：CHCD v3.0.1（CC BY 4.0）</span>
+      <span>·</span>
+      <a href="https://chcdatabase.com/" target="_blank" rel="noopener">China Historical Christian Database</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toolbar">
+  <div class="container filter-bar" id="filterBar"></div>
+</nav>
+
+<main class="container">
+  <section class="legend-card" aria-label="圖例說明">
+    <span class="legend-title">圖例：</span>
+    <span class="legend-item"><span class="swatch sw-root"></span>最核心組織（耶穌會總會 <code>C_000303</code>）</span>
+    <span class="legend-item"><span class="swatch sw-mid"></span>省會／副省／傳教團（<code>CorporateEntity</code>）</span>
+    <span class="legend-item"><span class="swatch sw-leaf"></span>地方傳教區／宣教據點（<code>CorporateEntity</code> / <code>Institution</code>）</span>
+    <span class="legend-item"><span class="swatch sw-person"></span>神父本人位置（<code>Person</code>）</span>
+    <span class="legend-item"><span class="swatch sw-ext"></span>兼任外部機構／教區（非隸屬 <code>C_000303</code>）</span>
+    <span class="legend-item"><span class="line-solid"></span>CSV 顯式關係（<code>PART_OF</code> / <code>PRESENT_AT</code>）</span>
+    <span class="legend-item"><span class="line-dash"></span>跨層直屬關係或歷史歸屬備註</span>
+  </section>
+
+  <div id="casesContainer"></div>
+
+  <section class="compare-section">
+    <h2>跨世紀組織結構比較（16–20 世紀）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>時期</th>
+          <th>神父（CHCD ID）</th>
+          <th>國籍（現代基準）</th>
+          <th>中層省會／傳教團</th>
+          <th>基層傳教區／據點數</th>
+          <th>在 CHCD 中的層級特徵</th>
+        </tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div><strong>資料來源：CHCD v3.0.1（CC BY 4.0）</strong> — China Historical Christian Database (Center for Global Christianity and Mission, Boston University)</div>
+    <div style="margin-top:0.35rem;">所有節點編號（<code>chcd_id</code>）、組織隸屬（<code>PART_OF</code>）、駐留據點（<code>PRESENT_AT</code>）與年份皆由 Python 直接解析 <code>chcd_v3.0.1_nodes.csv</code> 與 <code>chcd_v3.0.1_rels.csv</code> 生成。</div>
+  </div>
+</footer>
+
+<script>
+const CASES = [
+  {
+    "chcd_id": "P_025817",
+    "century": "20 世紀（範本）",
+    "period_tag": "1900s · 範本主角",
+    "name_western": "Albert O’Hara",
+    "name_zh": "郝繼隆",
+    "birth_year": "1907",
+    "death_year": "1983",
+    "nationality": "United States of America",
+    "title": "Priest",
+    "ordination_priest": "07/06/1939; Xujiahui",
+    "embarkment": "02/08/1926; Province of California",
+    "source": "LARDINOISE-MATEOS-RYDEN_2018",
+    "role_summary": "美籍耶穌會神父、社會學家；1933 年派任江南與揚州傳教區，1949 年轉赴香港與臺灣，展現復會後典型的「耶穌會總會 → 中華省 → 地方傳教區」三層架構。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Professed of Four Vows",
+        "span": "1943",
+        "source": "LARDINOISE-MATEOS-RYDEN_2018"
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009455",
+        "name": "China Province (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": true,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1946–1949",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1949",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [
+      {
+        "chcd_id": "C_009437",
+        "name": "Jiangnan-Nanjing-Shanghai Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1933",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1946–1949",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009465",
+        "name": "Yangzhou Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1933",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009459",
+        "name": "Hong Kong Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1949",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009462",
+        "name": "Taiwan Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1949",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "sj_institutions": [],
+    "external_orgs": []
+  },
+  {
+    "chcd_id": "P_026186",
+    "century": "20 世紀（對照）",
+    "period_tag": "1900s · 同組織對照",
+    "name_western": "Édouard Petit",
+    "name_zh": "狄守仁",
+    "birth_year": "1897",
+    "death_year": "1985",
+    "nationality": "France",
+    "title": "Priest",
+    "ordination_priest": "25/08/1929",
+    "embarkment": "07/09/1917; Prov. of Champagne",
+    "source": "LARDINOISE-MATEOS-RYDEN_2018",
+    "role_summary": "法籍耶穌會神父；長期服務於直隸獻縣傳教區（1923–1950），1950 年轉往香港與澳門傳教區，與郝繼隆呈現同時代華北／華南傳教區的平行結構。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Coadjutor Spiritualis",
+        "span": "1934",
+        "source": "LARDINOISE-MATEOS-RYDEN_2018"
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009455",
+        "name": "China Province (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": true,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1923–1950",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1950",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [
+      {
+        "chcd_id": "C_009466",
+        "name": "Zhili‐Xianxian Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1923–1950",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009439",
+        "name": "Macau Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1950",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009459",
+        "name": "Hong Kong Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1950",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "sj_institutions": [],
+    "external_orgs": []
+  },
+  {
+    "chcd_id": "P_025914",
+    "century": "19 世紀",
+    "period_tag": "1800s · 復會重建期",
+    "name_western": "Joseph Gonnet",
+    "name_zh": "鄂爾璧",
+    "birth_year": "1815",
+    "death_year": "1895",
+    "nationality": "France",
+    "title": "Priest",
+    "ordination_priest": "10/10/1843",
+    "embarkment": "28/01/1840; Province of Lyon",
+    "source": "LARDINOISE-MATEOS-RYDEN_2018",
+    "role_summary": "法籍耶穌會神父；1844 年即投入耶穌會復會後的中華省，先後出任江南傳教區會長（1862–1866）與直隸獻縣傳教區會長兼副主教（1878–1884），並兼任南京代牧區署理代牧。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Coadjutor Spiritualis",
+        "span": "1852",
+        "source": "LARDINOISE-MATEOS-RYDEN_2018"
+      },
+      {
+        "type": "PART_OF",
+        "rel_type": "Member",
+        "span": "",
+        "source": "CHENEY_\".../bishop/bgonnet.html\""
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009455",
+        "name": "China Province (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": true,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1844–1895",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1862–1866",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Member",
+            "span": "1878–1884",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [
+      {
+        "chcd_id": "C_009437",
+        "name": "Jiangnan-Nanjing-Shanghai Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Assigned to",
+            "span": "1844–1895",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          },
+          {
+            "type": "PART_OF",
+            "rel_type": "Superior",
+            "span": "1862–1866",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      },
+      {
+        "chcd_id": "C_009466",
+        "name": "Zhili‐Xianxian Mission (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "parent_chcd": "C_009455",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Superior and Vicar General",
+            "span": "1878–1884",
+            "source": "LARDINOISE-MATEOS-RYDEN_2018"
+          }
+        ]
+      }
+    ],
+    "sj_institutions": [],
+    "external_orgs": [
+      {
+        "chcd_id": "C_000546",
+        "label": "CorporateEntity",
+        "name": "Archdiocese of Nanjing",
+        "zh": "",
+        "category": "Administrative Subunit / Vicariate Apostolic",
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Pro-Vicar Apostolic",
+            "span": "1863–1866",
+            "source": "CHENEY_\".../bishop/bgonnet.html\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chcd_id": "P_000141",
+    "century": "18 世紀",
+    "period_tag": "1700s · 法籍傳教團",
+    "name_western": "Louis-Joseph Le Febure",
+    "name_zh": "鄧類斯",
+    "birth_year": "1706",
+    "death_year": "1783",
+    "nationality": "France",
+    "title": "Priest",
+    "ordination_priest": "1735",
+    "embarkment": "",
+    "source": "DEHERGNE_1973_148; RONG_1995_364-365-366",
+    "role_summary": "法籍耶穌會神父；歷任廣州、江西、湖廣、杭州、沙市與江南多處耶穌會據點，並於 1764–1775 年（耶穌會遭解散前夕）出任法國在華耶穌會傳教團總會長（Superior General）。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Joined",
+        "span": "1722",
+        "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+      },
+      {
+        "type": "PART_OF",
+        "rel_type": "Professed Vows",
+        "span": "1741",
+        "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009440",
+        "name": "French Mission in China (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": false,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Superior General",
+            "span": "1764–1775",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [],
+    "sj_institutions": [
+      {
+        "chcd_id": "N_00213",
+        "name": "Canton Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1737",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_02349",
+        "name": "Kiang-si Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1740",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_01557",
+        "name": "Hang-tcheou Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1744",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_01867",
+        "name": "Hou-kouang Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1744",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_04164",
+        "name": "Shasi Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1745",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_02344",
+        "name": "Kiangnan Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1746",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_01119",
+        "name": "French Mission in Canton",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Affiliated with",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Financial Procurator",
+            "span": "1769",
+            "source": "DEHERGNE_1973_148; RONG_1995_364-365-366"
+          }
+        ]
+      }
+    ],
+    "external_orgs": []
+  },
+  {
+    "chcd_id": "P_000402",
+    "century": "17 世紀",
+    "period_tag": "1600s · 清初宮廷時期",
+    "name_western": "Ferdinand Verbiest",
+    "name_zh": "南懷仁",
+    "birth_year": "1623",
+    "death_year": "1688",
+    "nationality": "Belgium",
+    "title": "Priest",
+    "ordination_priest": "1654",
+    "embarkment": "4/4/1657",
+    "source": "DEHERGNE_1973_288; RONG_1995_716",
+    "role_summary": "比利時籍耶穌會神父；1676–1680 年出任耶穌會中華副省會長（Vice-Provincial），駐留澳門、西安與北京耶穌會據點，同時於清廷出任欽天監監正等要職。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Joined",
+        "span": "1641",
+        "source": "DEHERGNE_1973_288; RONG_1995_716"
+      },
+      {
+        "type": "PART_OF",
+        "rel_type": "Professed of Four Vows",
+        "span": "1659",
+        "source": "DEHERGNE_1973_288; RONG_1995_716"
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009450",
+        "name": "Vice-Province of China (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": false,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Vice-Provincial",
+            "span": "1676–1680",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [],
+    "sj_institutions": [
+      {
+        "chcd_id": "N_03112",
+        "name": "Macao Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1658",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          },
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1659",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_04407",
+        "name": "Si-ngan Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1659",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03653",
+        "name": "Peking Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1660",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      }
+    ],
+    "external_orgs": [
+      {
+        "chcd_id": "N_03805",
+        "label": "Institution",
+        "name": "Qing Bureau of Mathematics",
+        "zh": "",
+        "category": "Scientific",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "President",
+            "span": "1669",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03804",
+        "label": "Institution",
+        "name": "Qing Bureau of Astronomy",
+        "zh": "",
+        "category": "Scientific",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "President",
+            "span": "1669–1688",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03806",
+        "label": "Institution",
+        "name": "Qing Bureau of Public Works",
+        "zh": "",
+        "category": "Other / Governmental",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "President",
+            "span": "1675",
+            "source": "DEHERGNE_1973_288; RONG_1995_716"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chcd_id": "P_000284",
+    "century": "16 世紀",
+    "period_tag": "1500s · 明末開創期",
+    "name_western": "Matteo Ricci",
+    "name_zh": "利瑪竇",
+    "birth_year": "1552",
+    "death_year": "1610",
+    "nationality": "Italy",
+    "title": "Priest",
+    "ordination_priest": "25/7/1580",
+    "embarkment": "24/3/1578",
+    "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548",
+    "role_summary": "義大利籍耶穌會神父；1571 年入會、1582 年抵澳門後陸續開闢肇慶、韶州、南昌、南京與北京據點，並於 1597–1610 年擔任耶穌會中華副省首任會長（Superior）。",
+    "root": {
+      "chcd_id": "C_000303",
+      "name": "Society of Jesus",
+      "zh": "耶穌會",
+      "abbrev": "SJ",
+      "china_start": "1583",
+      "category": "Religious Body / Religious Community of Men"
+    },
+    "direct_sj_edges": [
+      {
+        "type": "PART_OF",
+        "rel_type": "Joined",
+        "span": "1571",
+        "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+      },
+      {
+        "type": "PART_OF",
+        "rel_type": "Professed of Four Vows",
+        "span": "1596",
+        "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+      }
+    ],
+    "mid_corps": [
+      {
+        "chcd_id": "C_009450",
+        "name": "Vice-Province of China (SJ)",
+        "zh": "",
+        "category": "Administrative Subunit / Geographic Division",
+        "explicit_to_sj": false,
+        "edges_from_person": [
+          {
+            "type": "PART_OF",
+            "rel_type": "Superior",
+            "span": "1597–1610",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      }
+    ],
+    "leaf_missions": [],
+    "sj_institutions": [
+      {
+        "chcd_id": "N_03112",
+        "name": "Macao Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1582",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_00213",
+        "name": "Canton Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1583",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_04918",
+        "name": "Tchao-k'ing Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1583",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_00467",
+        "name": "Chao-tcheou Residence",
+        "zh": "",
+        "category": "Ecclesial / Residence",
+        "rel_to_sj": "Affiliated with",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1589",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03298",
+        "name": "Nankin Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1595",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          },
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1599",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03384",
+        "name": "Nan-tch'ang Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1596",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          },
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1596–1598",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_01869",
+        "name": "Hou-pei Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1601",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      },
+      {
+        "chcd_id": "N_03653",
+        "name": "Peking Mission (SJ)",
+        "zh": "",
+        "category": "Ecclesial / Mission",
+        "rel_to_sj": "Mission of",
+        "edges_from_person": [
+          {
+            "type": "PRESENT_AT",
+            "rel_type": "Present at",
+            "span": "1601",
+            "source": "DEHERGNE_1973_219-220; RONG_1995_543-544-545-546-547-548"
+          }
+        ]
+      }
+    ],
+    "external_orgs": []
+  }
+];
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function wrapText(text, maxChars) {
+  const str = String(text || "");
+  if (str.length <= maxChars) return [str];
+  const words = str.split(" ");
+  if (words.length === 1) {
+    const out = [];
+    for (let i = 0; i < str.length; i += maxChars) out.push(str.slice(i, i + maxChars));
+    return out.slice(0, 3);
+  }
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length <= maxChars) {
+      cur = (cur + " " + w).trim();
+    } else {
+      if (cur) lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
+}
+
+function summarizeEdges(edges) {
+  if (!edges || !edges.length) return "";
+  return edges.map(e => e.span ? `${e.rel_type} (${e.span})` : e.rel_type).join("；");
+}
+
+function renderTreeSVG(c, idx) {
+  const hasMid = c.mid_corps.length > 0;
+  const leafItems = c.leaf_missions.length > 0
+    ? c.leaf_missions.map(m => ({ ...m, kind: "mission" }))
+    : c.sj_institutions.map(m => ({ ...m, kind: "inst" }));
+  const hasLeaf = leafItems.length > 0;
+  const hasExt = c.external_orgs.length > 0;
+
+  // Dynamic layout dimensions
+  const leafW = leafItems.length > 5 ? 148 : 176;
+  const leafGap = leafItems.length > 5 ? 14 : 20;
+  const leafTotalW = Math.max(1, leafItems.length) * leafW + Math.max(0, leafItems.length - 1) * leafGap;
+  const extBlockW = hasExt ? 235 : 0;
+  const mainW = Math.max(760, leafTotalW + 80);
+  const svgW = mainW + (hasExt ? extBlockW + 36 : 0);
+  const mainCX = mainW / 2;
+
+  const yRoot = 24;
+  const yMid = 148;
+  const yLeaf = hasMid ? 286 : 162;
+  const yPerson = hasLeaf ? (yLeaf + 150) : (hasMid ? yMid + 148 : 210);
+  const svgH = yPerson + 116;
+
+  const defs = `
+    <defs>
+      <marker id="arr-${idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arr-gold-${idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c5a18"/>
+      </marker>
+      <marker id="arr-accent-${idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7f1d1d"/>
+      </marker>
+    </defs>
+  `;
+
+  let lines = [];
+  let nodes = [];
+  let labels = [];
+
+  function drawBox({ x, y, w, h, title, sub, tag, fill, stroke, strokeDash, titleColor, infoObj }) {
+    const tLines = wrapText(title, Math.floor(w / 8.8));
+    const tStartY = y + (tLines.length === 1 ? 35 : (tLines.length === 2 ? 29 : 24));
+    const tspans = tLines.map((ln, i) => `<tspan x="${x + w / 2}" dy="${i === 0 ? 0 : 15}">${esc(ln)}</tspan>`).join("");
+    const infoAttr = esc(JSON.stringify(infoObj));
+    return `
+      <g class="svg-node" data-case="${idx}" data-info="${infoAttr}">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${stroke === '#7f1d1d' ? 2.6 : 1.7}" ${strokeDash ? `stroke-dasharray="${strokeDash}"` : ""}/>
+        <text x="${x + w / 2}" y="${y + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${stroke}" font-family="ui-monospace,Consolas,monospace">${esc(tag)}</text>
+        <text x="${x + w / 2}" y="${tStartY}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${titleColor || '#1e2430'}">${tspans}</text>
+        ${sub ? `<text x="${x + w / 2}" y="${y + h - 10}" text-anchor="middle" font-size="10.5" fill="#5b6472">${esc(sub)}</text>` : ""}
+      </g>
+    `;
+  }
+
+  function curve(x1, y1, x2, y2, color = "#64748b", dashed = false, marker = `arr-${idx}`) {
+    const my = (y1 + y2) / 2;
+    return `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="1.6" ${dashed ? 'stroke-dasharray="5,4"' : ""} marker-end="url(#${marker})"/>`;
+  }
+
+  function pillLabel(x, y, text, bg = "#ffffff", border = "#cbd5e1", color = "#334155") {
+    if (!text) return "";
+    const short = text.length > 32 ? text.slice(0, 31) + "…" : text;
+    const pw = Math.min(240, Math.max(66, short.length * 6.8 + 14));
+    return `
+      <g>
+        <rect x="${x - pw / 2}" y="${y - 10}" width="${pw}" height="20" rx="10" fill="${bg}" stroke="${border}" stroke-width="1"/>
+        <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" font-weight="600" fill="${color}">${esc(short)}</text>
+      </g>
+    `;
+  }
+
+  // 1. Root Node: C_000303 Society of Jesus
+  const rootW = 300, rootH = 74;
+  const rootX = mainCX - rootW / 2;
+  nodes.push(drawBox({
+    x: rootX, y: yRoot, w: rootW, h: rootH,
+    tag: `${c.root.chcd_id} · 最核心組織（總會）`,
+    title: `${c.root.name}（${c.root.zh}）`,
+    sub: `縮寫 ${c.root.abbrev} · 在華起年 ${c.root.china_start} · Catholic / Ignatian`,
+    fill: "#fef7e6", stroke: "#8c5a18", titleColor: "#5c390a",
+    infoObj: {
+      title: `${c.root.name}（${c.root.zh}）`,
+      id: c.root.chcd_id,
+      type: `CorporateEntity（${c.root.category}）`,
+      detail: `耶穌會總會（在華起年 ${c.root.china_start}），無更上層組織。`
+    }
+  }));
+
+  // 2. Mid-level CorporateEntities (China Province / Vice-Province / French Mission)
+  const midCoords = {};
+  if (hasMid) {
+    const midW = 285, midH = 74, midGap = 28;
+    const totalMidW = c.mid_corps.length * midW + (c.mid_corps.length - 1) * midGap;
+    const startX = mainCX - totalMidW / 2;
+    c.mid_corps.forEach((m, i) => {
+      const mx = startX + i * (midW + midGap);
+      const mcx = mx + midW / 2;
+      midCoords[m.chcd_id] = { x: mx, y: yMid, w: midW, h: midH, cx: mcx };
+      nodes.push(drawBox({
+        x: mx, y: yMid, w: midW, h: midH,
+        tag: `${m.chcd_id} · 省會／傳教團`,
+        title: m.name,
+        sub: m.explicit_to_sj ? "PART_OF → Society of Jesus" : "歷史隸屬耶穌會（CSV 未建顯式邊）",
+        fill: "#edf5f9", stroke: "#1d4e68", titleColor: "#14384c",
+        infoObj: {
+          title: m.name,
+          id: m.chcd_id,
+          type: `CorporateEntity（${m.category}）`,
+          detail: m.edges_from_person.length
+            ? `與神父關係：${summarizeEdges(m.edges_from_person)}`
+            : "該神父透過其下屬地方傳教區向上隸屬於此省會。"
+        }
+      }));
+      // Edge Root -> Mid
+      lines.push(curve(mainCX, yRoot + rootH, mcx, yMid, m.explicit_to_sj ? "#64748b" : "#94a3b8", !m.explicit_to_sj));
+      labels.push(pillLabel((mainCX + mcx) / 2, (yRoot + rootH + yMid) / 2, m.explicit_to_sj ? "PART_OF (下轄)" : "歷史歸屬（無顯式邊）"));
+    });
+  }
+
+  // 3. Leaf Missions / Jesuit Institutions
+  const leafCoords = [];
+  if (hasLeaf) {
+    const leafH = 82;
+    const startX = mainCX - leafTotalW / 2;
+    leafItems.forEach((lf, i) => {
+      const lx = startX + i * (leafW + leafGap);
+      const lcx = lx + leafW / 2;
+      leafCoords.push({ item: lf, x: lx, y: yLeaf, w: leafW, h: leafH, cx: lcx });
+      const shortEdge = summarizeEdges(lf.edges_from_person);
+      nodes.push(drawBox({
+        x: lx, y: yLeaf, w: leafW, h: leafH,
+        tag: `${lf.chcd_id} · ${lf.kind === "mission" ? "地方傳教區" : "耶穌會據點"}`,
+        title: lf.name,
+        sub: lf.edges_from_person.map(e => e.span).filter(Boolean).join(", ") || "無年份紀錄",
+        fill: "#edf7f2", stroke: "#2b5944", titleColor: "#1a3c2d",
+        infoObj: {
+          title: lf.name,
+          id: lf.chcd_id,
+          type: `${lf.kind === "mission" ? "CorporateEntity" : "Institution"}（${lf.category}）`,
+          detail: `神父位置／職責：${shortEdge}`
+        }
+      }));
+
+      // Connect parent -> leaf
+      if (lf.kind === "mission" && lf.parent_chcd && midCoords[lf.parent_chcd]) {
+        const mc = midCoords[lf.parent_chcd];
+        lines.push(curve(mc.cx, mc.y + mc.h, lcx, yLeaf, "#64748b", false));
+      } else {
+        // Institution directly PART_OF C_000303 (if mid exists, curve cleanly around or from root)
+        if (hasMid && c.mid_corps.length === 1) {
+          const sideX = lcx < mainCX ? rootX + 40 : rootX + rootW - 40;
+          const ctrlX = lcx < mainCX ? Math.min(lx, 30) : Math.max(lx + leafW, mainW - 30);
+          lines.push(`<path d="M ${sideX} ${yRoot + rootH} C ${ctrlX} ${yMid}, ${lcx} ${yMid + 40}, ${lcx} ${yLeaf}" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-${idx})"/>`);
+        } else {
+          lines.push(curve(mainCX, yRoot + rootH, lcx, yLeaf, "#64748b", false));
+        }
+      }
+    });
+  }
+
+  // 4. Person Node (Bottom Center Focus)
+  const pW = 310, pH = 84;
+  const pX = mainCX - pW / 2;
+  nodes.push(drawBox({
+    x: pX, y: yPerson, w: pW, h: pH,
+    tag: `★ 神父本人位置 · ${c.chcd_id}`,
+    title: `${c.name_zh}（${c.name_western}）`,
+    sub: `${c.birth_year || "?"}–${c.death_year || "?"} · ${c.nationality} · ${c.title || "Priest"}`,
+    fill: "#fdf2f2", stroke: "#7f1d1d", titleColor: "#7f1d1d",
+    infoObj: {
+      title: `${c.name_zh}（${c.name_western}）`,
+      id: c.chcd_id,
+      type: `Person（${c.title || "Priest"}）`,
+      detail: `晉鐸：${c.ordination_priest || "未載"}｜啟程：${c.embarkment || "未載"}｜來源：${c.source}`
+    }
+  }));
+
+  // Connect Leaves -> Person
+  leafCoords.forEach(({ item, cx, y, h }, i) => {
+    lines.push(curve(cx, y + h, mainCX, yPerson, "#7f1d1d", false, `arr-accent-${idx}`));
+    const lblText = item.edges_from_person.map(e => {
+      const shortR = e.rel_type === "Present at" ? "駐留" : (e.rel_type === "Assigned to" ? "派任" : e.rel_type);
+      return e.span ? `${shortR} ${e.span}` : shortR;
+    }).join(" / ");
+    const staggerY = leafCoords.length >= 5 ? (i % 2 === 0 ? 22 : 46) : 28;
+    const clipped = lblText.length > 20 && leafCoords.length >= 5 ? lblText.slice(0, 19) + "…" : lblText;
+    labels.push(pillLabel(cx, y + h + staggerY, clipped, "#fff8f8", "#e5b4b4", "#7f1d1d"));
+  });
+
+  // Connect Mid -> Person directly if person has direct edge to mid
+  c.mid_corps.forEach(m => {
+    if (m.edges_from_person.length > 0) {
+      const mc = midCoords[m.chcd_id];
+      const lbl = summarizeEdges(m.edges_from_person);
+      if (hasLeaf) {
+        // Curve along right or left edge so it doesn't cross leaves awkwardly
+        const detourX = mainW - 22;
+        lines.push(`<path d="M ${mc.x + mc.w} ${mc.y + mc.h / 2} C ${detourX + 12} ${mc.y + mc.h / 2}, ${detourX + 12} ${yPerson + pH / 2}, ${pX + pW} ${yPerson + pH / 2 - 12}" fill="none" stroke="#1d4e68" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-${idx})"/>`);
+        labels.push(pillLabel(Math.min(mainW - 115, mc.x + mc.w + 95), mc.y + mc.h / 2 - 18, `直屬：${lbl}`, "#edf5f9", "#93c5db", "#1d4e68"));
+      } else {
+        lines.push(curve(mc.cx, mc.y + mc.h, mainCX, yPerson, "#7f1d1d", false, `arr-accent-${idx}`));
+        labels.push(pillLabel(mc.cx, (mc.y + mc.h + yPerson) / 2, lbl, "#edf5f9", "#93c5db", "#1d4e68"));
+      }
+    }
+  });
+
+  // Direct edge Root (C_000303) -> Person (Joined / Professed of Four Vows / Coadjutor Spiritualis)
+  if (c.direct_sj_edges.length > 0) {
+    const directTxt = summarizeEdges(c.direct_sj_edges);
+    const leftEdgeX = 18;
+    lines.push(`<path d="M ${rootX} ${yRoot + rootH / 2} C ${leftEdgeX} ${yRoot + rootH / 2}, ${leftEdgeX} ${yPerson + pH / 2}, ${pX} ${yPerson + pH / 2}" fill="none" stroke="#8c5a18" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-gold-${idx})"/>`);
+    labels.push(pillLabel(Math.max(125, rootX - 95), yRoot + rootH / 2 - 16, `直屬總會：${directTxt}`, "#fef7e6", "#d8b46a", "#78490d"));
+  }
+
+  // 5. Optional External Organizations Sidebar (e.g., Qing Bureau of Astronomy, Archdiocese of Nanjing)
+  if (hasExt) {
+    const exX = mainW + 16;
+    const exW = extBlockW;
+    const panelH = c.external_orgs.length * 86 + 44;
+    const panelY = Math.max(40, yPerson + pH - panelH);
+    nodes.push(`
+      <rect x="${exX - 10}" y="${panelY - 28}" width="${exW + 20}" height="${panelH + 34}" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+      <text x="${exX + exW / 2}" y="${panelY - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">兼任外部機構／教區（非隸屬耶穌會）</text>
+    `);
+    c.external_orgs.forEach((ex, i) => {
+      const ey = panelY + 8 + i * 86;
+      const lbl = summarizeEdges(ex.edges_from_person);
+      nodes.push(drawBox({
+        x: exX, y: ey, w: exW, h: 72,
+        tag: `${ex.chcd_id} · ${ex.label}`,
+        title: ex.name,
+        sub: lbl,
+        fill: "#f1f5f9", stroke: "#475569", strokeDash: "4,3", titleColor: "#334155",
+        infoObj: {
+          title: ex.name,
+          id: ex.chcd_id,
+          type: `${ex.label}（${ex.category}）`,
+          detail: `神父外部兼職：${lbl}`
+        }
+      }));
+      lines.push(`<path d="M ${pX + pW} ${yPerson + pH / 2 + 12} C ${exX - 28} ${yPerson + pH / 2 + 12}, ${exX - 28} ${ey + 36}, ${exX} ${ey + 36}" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,4" marker-end="url(#arr-${idx})"/>`);
+    });
+  }
+
+  return `<svg id="svg-${idx}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}">${defs}${lines.join("")}${nodes.join("")}${labels.join("")}</svg>`;
+}
+
+function downloadSVG(idx, filename) {
+  const svg = document.getElementById(`svg-${idx}`);
+  const blob = new Blob([svg.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function init() {
+  const filterBar = document.getElementById("filterBar");
+  const casesContainer = document.getElementById("casesContainer");
+  const compareBody = document.getElementById("compareBody");
+
+  const filterButtons = [
+    { id: "ALL", label: `全部顯示（${CASES.length} 位）` },
+    ...CASES.map((c, i) => ({ id: String(i), label: `${c.century}｜${c.name_zh}` }))
+  ];
+
+  filterButtons.forEach((fb, i) => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (i === 0 ? " active" : "");
+    btn.textContent = fb.label;
+    btn.onclick = () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".case-card").forEach(card => {
+        card.style.display = (fb.id === "ALL" || card.dataset.idx === fb.id) ? "" : "none";
+      });
+    };
+    filterBar.appendChild(btn);
+  });
+
+  CASES.forEach((c, idx) => {
+    const isTemplate = idx === 0;
+    const card = document.createElement("article");
+    card.className = "case-card" + (isTemplate ? " template-card" : "");
+    card.dataset.idx = String(idx);
+
+    const svgMarkup = renderTreeSVG(c, idx);
+    card.innerHTML = `
+      <div class="case-header">
+        <div>
+          <div class="badge-row">
+            <span class="badge ${isTemplate ? 'primary' : ''}">${esc(c.period_tag)}</span>
+            <span class="badge id-badge">${esc(c.chcd_id)}</span>
+            <span class="badge">Society of Jesus (C_000303)</span>
+          </div>
+          <h2 class="case-title">${esc(c.name_zh)}<span class="en">${esc(c.name_western)}</span></h2>
+          <div class="case-meta">
+            <span><strong>生卒：</strong>${esc(c.birth_year || "?")}–${esc(c.death_year || "?")}</span>
+            <span><strong>國籍（現代基準）：</strong>${esc(c.nationality)}</span>
+            <span><strong>頭銜：</strong>${esc(c.title || "Priest")}</span>
+            ${c.ordination_priest ? `<span><strong>晉鐸：</strong>${esc(c.ordination_priest)}</span>` : ""}
+          </div>
+          <p class="case-summary">${esc(c.role_summary)}</p>
+        </div>
+        <div class="case-actions">
+          <button class="btn-sm" onclick="downloadSVG(${idx}, '${esc(c.chcd_id)}_${esc(c.name_zh)}_tree.svg')">下載 SVG 樹狀圖</button>
+        </div>
+      </div>
+      <div class="tree-wrap">${svgMarkup}</div>
+      <div class="detail-bar" id="detail-${idx}">
+        <div><strong>點擊上方樹狀圖任一節點</strong>，可檢視該節點在 CHCD v3.0.1 中的完整屬性與關係說明。</div>
+        <div class="detail-hint">史料來源代碼：${esc(c.source)}</div>
+      </div>
+    `;
+    casesContainer.appendChild(card);
+
+    // Populate comparison table
+    const midNames = c.mid_corps.length ? c.mid_corps.map(m => `${m.name} (${m.chcd_id})`).join("<br>") : "—";
+    const leafCount = c.leaf_missions.length
+      ? `${c.leaf_missions.length} 個地方傳教區（CorporateEntity）`
+      : `${c.sj_institutions.length} 處宣教據點（Institution）`;
+    const structDesc = c.leaf_missions.length
+      ? "總會 → 中華省 → 地方傳教區 → 神父（3 層）"
+      : "總會（＋中華副省／法籍傳教團）→ 宣教據點 → 神父（2 層）";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${esc(c.century)}</strong></td>
+      <td>${esc(c.name_zh)} ${esc(c.name_western)}<br><small style="color:#64748b">${esc(c.chcd_id)}</small></td>
+      <td>${esc(c.nationality)}</td>
+      <td>${midNames}</td>
+      <td>${leafCount}</td>
+      <td>${structDesc}</td>
+    `;
+    compareBody.appendChild(tr);
+  });
+
+  // Node click interaction
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest(".svg-node");
+    if (!g) return;
+    const idx = g.dataset.case;
+    const info = JSON.parse(g.dataset.info);
+    const bar = document.getElementById(`detail-${idx}`);
+    bar.innerHTML = `
+      <div>
+        <strong>${esc(info.title)}</strong>
+        <span style="margin:0 0.45rem;color:#64748b;font-family:monospace;">[${esc(info.id)}]</span>
+        <span style="color:#1d4e68;font-weight:600;">${esc(info.type)}</span>
+        <span style="margin-left:0.6rem;">— ${esc(info.detail)}</span>
+      </div>
+      <div class="detail-hint">資料來源：CHCD v3.0.1（CC BY 4.0）</div>
+    `;
+  });
+}
+
+init();
+</script>
+</body>
+</html>
